@@ -1,6 +1,6 @@
 FROM debian:trixie-slim as builder
 
-ARG BITCOIN_VERSION="2fda7bfc027e"
+ARG BITCOIN_VERSION="0f51d5a86707"
 ARG TARGETARCH
 ARG TRIPLET
 
@@ -20,7 +20,7 @@ RUN if [ -z "$TRIPLET" ]; then \
      fi; \
      fi; \
      echo "Using TRIPLET=$TRIPLET" && \
-     BITCOIN_URL="https://github.com/benthecarman/bitcoin/releases/download/mutinynet-inq-template-hash/bitcoin-${BITCOIN_VERSION}-${TRIPLET}.tar.gz" && \
+     BITCOIN_URL="https://github.com/benthecarman/bitcoin/releases/download/mutinynet-inq-nonstd-policy/bitcoin-${BITCOIN_VERSION}-${TRIPLET}.tar.gz" && \
      BITCOIN_FILE="bitcoin-${BITCOIN_VERSION}-${TRIPLET}.tar.gz" && \
      wget -qO "${BITCOIN_FILE}" "${BITCOIN_URL}" && \
      mkdir -p bin && \
