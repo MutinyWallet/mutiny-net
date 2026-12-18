@@ -102,7 +102,10 @@ services:
     container_name: "lnd"
     mem_limit: 3g
     pids_limit: 512
-    image: lightninglabs/lnd:v0.22.0-beta
+    # Pinned to v0.21.7-beta: v0.22.0-beta (btcwallet v0.19.1) re-reads all
+    # ~415k watched addresses in wallet.db on every catch-up batch (~84s),
+    # which cannot catch up to MutinyNet's 30s blocks during startup sync.
+    image: lightninglabs/lnd:v0.21.7-beta
     user: "0:1000"
     logging: *default-logging
     restart: always
